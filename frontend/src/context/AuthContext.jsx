@@ -3,6 +3,12 @@ import axios from 'axios';
 
 export const AuthContext = createContext();
 
+// Set axios base URL for the backend
+// In production on Vercel, the backend is prefixed with /_/backend
+// In development, Vite proxy handles /api
+const API_URL = import.meta.env.PROD ? '/_/backend' : '';
+axios.defaults.baseURL = API_URL;
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
